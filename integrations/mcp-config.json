@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "fbmquant": {
+      "command": "fbmquant",
+      "args": ["mcp"],
+      "env": {
+        "FBM_API_KEY": "请替换为在 https://www.fbmquant.cn/?login=1 微信扫码免费领取的专属 API Key"
+      }
+    }
+  }
+}

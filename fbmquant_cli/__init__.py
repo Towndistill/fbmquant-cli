@@ -1,3 +1,3 @@
-"""FBMQuant official thin CLI client."""
+"""FBMQuant official thin CLI & MCP client."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

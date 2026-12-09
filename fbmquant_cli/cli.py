@@ -18,6 +18,8 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
+from .mcp_server import serve_stdio
+from .tools_schema import get_openai_compatible_tools
 
 DEFAULT_BASE_URL = os.environ.get("FBM_API_BASE_URL", "https://www.fbmquant.cn").rstrip("/")
 REGISTER_URL = "https://www.fbmquant.cn/?login=1"
@@ -185,6 +187,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_nh.add_argument("--q", default="", help="楼盘名称或地块关键词（如 环东万宸）")
     p_nh.add_argument("--slug", default="", help="精确楼盘 slug（如 huandong-wanchen）")
 
+    sub.add_parser("mcp", help="启动标准 stdio MCP Server（兼容 WorkBuddy / 豆包 Trae / Kimi / GLM / MiniMax / Cursor / Claude / OpenClaw）")
+    sub.add_parser("tools-schema", help="导出 OpenAI 兼容 Function Calling JSON（适用于豆包火山方舟 / Kimi / 智谱 GLM / MiniMax / DeepSeek）")
+
     return parser
 
 
@@ -210,6 +215,14 @@ def main(argv: list[str] | None = None, cred_file: Path = CRED_FILE) -> int:
             print(f"登录成功！密钥已加密权限保存至 {cred_file}")
             print_result(data, False)
         return 0
+
+    if args.command == "tools-schema":
+        print(json.dumps(get_openai_compatible_tools(), ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "mcp":
+        key = (args.key or "").strip() or load_saved_key(cred_file)
+        return serve_stdio(api_key=key, api_get_fn=api_get, base_url=args.base_url)
 
     api_key = require_key(args.key, cred_file=cred_file)
     if not api_key:

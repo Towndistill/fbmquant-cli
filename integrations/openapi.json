@@ -1,0 +1,89 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FBMQuant 楼市量化官方会员接口（小镇蒸馏家 / Towndistill）",
+    "version": "0.2.0",
+    "description": "面向豆包智能体、扣子 Coze、Dify、智谱智能体、Kimi、MiniMax 等平台的官方 HTTP 插件描述文件。所有接口均需配置 Bearer Token（在 https://www.fbmquant.cn/?login=1 微信扫码 1 秒免费注册领取）。"
+  },
+  "servers": [
+    {
+      "url": "https://www.fbmquant.cn",
+      "description": "FBMQuant Production API"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "MemberApiKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "在 https://www.fbmquant.cn/?login=1 微信扫码免费注册领取的会员 API Key（请求头 Authorization: Bearer <API_KEY>）"
+      }
+    }
+  },
+  "security": [{ "MemberApiKey": [] }],
+  "paths": {
+    "/api/v1/cli/me": {
+      "get": {
+        "operationId": "fbmquant_me",
+        "summary": "查询当前会员等级与今日剩余额度",
+        "responses": {
+          "200": { "description": "会员等级与配额信息" },
+          "401": { "description": "未提供有效会员 API Key" }
+        }
+      }
+    },
+    "/api/v1/cli/summary": {
+      "get": {
+        "operationId": "fbmquant_market_summary",
+        "summary": "获取指定城市楼市量化公开摘要（新房库存、土拍、近 7/30 日二手）",
+        "parameters": [
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "default": "xiamen", "enum": ["xiamen"] },
+            "description": "城市标识，默认 xiamen（厦门）"
+          }
+        ],
+        "responses": {
+          "200": { "description": "城市楼市量化摘要 JSON" },
+          "401": { "description": "未提供有效会员 API Key" }
+        }
+      }
+    },
+    "/api/v1/cli/new-home": {
+      "get": {
+        "operationId": "fbmquant_new_home_lookup",
+        "summary": "按名称或 slug 查询单个在售新盘官方量化档案（一房一价、去化率、土拍楼面价）",
+        "parameters": [
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "default": "xiamen", "enum": ["xiamen"] },
+            "description": "城市标识，默认 xiamen（厦门）"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "楼盘名称或地块关键词，如 环东万宸、天樾云颂"
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "精确楼盘 slug，如 huandong-wanchen"
+          }
+        ],
+        "responses": {
+          "200": { "description": "单盘量化档案 JSON" },
+          "401": { "description": "未提供有效会员 API Key" },
+          "404": { "description": "未找到匹配楼盘" }
+        }
+      }
+    }
+  }
+}

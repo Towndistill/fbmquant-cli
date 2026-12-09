@@ -4,13 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fbmquant-cli"
-version = "0.1.0"
-description = "Official Agent-first CLI for FBMQuant real estate quantitative data by Towndistill (小镇蒸馏家). Member API Key required."
+version = "0.2.0"
+description = "Official Agent-first CLI & MCP Server for FBMQuant real estate quantitative data by Towndistill (小镇蒸馏家). Compatible with Doubao/Coze, WorkBuddy, Kimi, Zhipu GLM, MiniMax, DeepSeek, Claude, Cursor & OpenClaw."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "Towndistill / FBMQuant", email = "hello@fbmquant.cn" }]
-keywords = ["real-estate", "quantitative", "xiamen", "cli", "ai-agent", "fbmquant", "towndistill"]
+keywords = [
+  "real-estate", "quantitative", "xiamen", "cli", "mcp", "ai-agent",
+  "fbmquant", "towndistill", "doubao", "coze", "workbuddy", "kimi", "glm", "minimax", "deepseek"
+]
 dependencies = []
 
 [project.scripts]
