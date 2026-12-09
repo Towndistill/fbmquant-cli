@@ -1,6 +1,6 @@
 ---
 name: fbmquant-market-data
-description: Query official traceable Xiamen real estate market summaries, land auction schedules, and single-project new-home quantitative dossiers via FBMQuant member-gated CLI or MCP (requires free or Pro member API key from www.fbmquant.cn).
+description: Query official traceable Xiamen real estate market summaries, land auction schedules, and single-project new-home quantitative dossiers via FBMQuant member-gated CLI or MCP (requires Free or Annual all-inclusive member API key from www.fbmquant.cn).
 ---
 
 # FBMQuant Real Estate Quantitative Data Skill
