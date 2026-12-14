@@ -7,6 +7,7 @@
 - 🌐 官网首页：[https://www.fbmquant.cn](https://www.fbmquant.cn)
 - 🔌 Agent 接入文档：[https://www.fbmquant.cn/data-access](https://www.fbmquant.cn/data-access)
 - 📦 GitHub 开源仓库：[https://github.com/Towndistill/fbmquant-cli](https://github.com/Towndistill/fbmquant-cli)
+- 🌍 海外全球站（美/新/英 Hosted Remote MCP）：[https://fbmquant.com](https://fbmquant.com) · [`Towndistill/fbmquant-global-mcp`](https://github.com/Towndistill/fbmquant-global-mcp)
 
 > ⚠️ **零匿名抓取原则**：本仓库由小镇蒸馏家（Towndistill）以 MIT 协议开源维护，纯 Python 3.9+ 标准库、零第三方依赖；**所有数据接口均需先免费注册 FBMQuant 会员领取专属 API Key** 后方可调用，禁止未经授权批量爬取官网或商业转售。
 
@@ -92,6 +93,27 @@ fbmquant new-home --city xiamen --slug tianyue-yunsong --json
 |---|---|---|---|
 | **免费会员（Free）** | [官网微信扫码免费注册](https://www.fbmquant.cn/?login=1) | 40 次/天 | 基础城市最新一期公开摘要、近 7 日二手日历摘要、单盘公开量化档案（不含全库批量导出） |
 | **年度会员（一年一付全解锁）** | [官网方案与用量](https://www.fbmquant.cn/#plans) | 1,000 次/天 | 近 30 日+历史时间序列、市场走势诊断、逐日销控异动追踪、房企「三道红线」信用评级与全站深度研报（不设月付、不拆 Plus/Pro） |
+
+---
+
+## 🌍 海外全球站：FBMQuant Global（美 / 新 / 英）
+
+如果您需要面向 **美国、新加坡、英国（195 个海外市场）** 的官方房产基准数据与跨国砍价 / 税制量化引擎，请使用独立英文开源仓库 **[`Towndistill/fbmquant-global-mcp`](https://github.com/Towndistill/fbmquant-global-mcp)**（支持免安装远程 Streamable HTTP MCP，与本仓库国内版物理隔离）：
+
+- 🌐 **全球站官网**：[https://fbmquant.com](https://fbmquant.com)
+- 🤖 **Hosted Remote MCP（免安装）**：`https://fbmquant.com/api/mcp`（内置 8 个工具：`screen_markets`、`analyze_listing_url`、`run_deal_stress_test`、`run_sensitivity_matrix`、`compare_markets` 等）
+- 🔑 **免费 Personal MCP Token**：[https://fbmquant.com/agents](https://fbmquant.com/agents)（Google 登录一键签发 90 天零 PII Bearer Token，免 Key 亦可公开体验）
+- 🔌 **OpenAPI 3.1**：[https://fbmquant.com/api/v1/openapi.json](https://fbmquant.com/api/v1/openapi.json)
+
+```json
+{
+  "mcpServers": {
+    "fbmquant-global": {
+      "url": "https://fbmquant.com/api/mcp"
+    }
+  }
+}
+```
 
 ---
 
